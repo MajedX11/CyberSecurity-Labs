@@ -8,6 +8,7 @@
 | # | Lab | Concept | Real-world link | Status |
 |---|---|---|---|---|
 | 01 | [Hashing & Integrity](./01-hashing-integrity) | Integrity (CIA) | Payroll diversion | ✅ Done |
+| 02 | [Digital Signatures](./02-digital-signatures) | Non-repudiation | Forged payment approval | ✅ Done |
 
 ## 🧭 How each lab is structured
 1. 🎯 **Goal:** what we're proving
