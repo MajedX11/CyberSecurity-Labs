@@ -49,4 +49,3 @@ the different channel part is important. if the attacker can change the file AND
 - same file = same hash, always
 - change anything (even one digit) = totally different hash. this is called the avalanche effect
 - hashing doesn't hide anything. anyone can still read the salaries. it only tells you if something changed (integrity, not confidentiality)
-- SolarWinds 2020 is a good example of where this goes wrong. the bad code was added *before* the update got hashed and signed, so all the checks passed. so the hash is only as good as the moment you made it
