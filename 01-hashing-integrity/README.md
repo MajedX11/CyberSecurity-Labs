@@ -1,50 +1,52 @@
-# Lab 01 · Hashing & Integrity
+# Lab 01 - Hashing & Integrity
 
-> **Concept:** Integrity (the "I" in the CIA triad)
-> **Tool:** Windows PowerShell `Get-FileHash` (SHA-256)
-> **Time:** 5 minutes
+so after the integrity lesson i wanted to actually see it happen, not just memorize "hash = integrity" for the exam.
 
-## 🎯 Goal
-Prove that changing **one character** in a file completely changes its hash, which is how tampering gets detected.
+## the scenario
 
-## 🧪 Steps
+this is a real thing that happens to companies (payroll diversion):
 
-**1. Create the original file**
-```
-Transfer 1000 SAR to account 12345
-```
-Saved as `original.txt`.
+HR prepares the monthly payroll file and sends it to finance so they can pay salaries.
+before finance opens it, an attacker gets access to the file and changes **one employee's IBAN** to his own account.
+name is the same, salary is the same, department is the same. only the IBAN changed.
 
-**2. Hash it**
+if you just open the file and look at it, you probably won't notice anything.
+the salary goes to the attacker and the employee finds out at the end of the month 💀
+
+*(all names and IBANs here are fake obviously)*
+
+## what i did
+
+made two files:
+
+- `payroll_dec.csv` → the original from HR
+- `payroll_dec_tampered.csv` → same file, only Sara's IBAN changed to the attacker's
+
+then hashed both:
+
 ```powershell
-Get-FileHash .\original.txt -Algorithm SHA256
+Get-FileHash .\payroll_dec*.csv -Algorithm SHA256
 ```
 
-**3. Tamper with it:** change `1000` → `9000` and save as `tampered.txt`.
+![proof](hash-proof.png)
 
-**4. Hash both**
-```powershell
-Get-FileHash .\*.txt -Algorithm SHA256
-```
+| file | SHA-256 |
+|---|---|
+| payroll_dec.csv | `DC2387A748E427E6375E7B5ED78D3DF5B6813F50D764A2D010D5604955AB5E17` |
+| payroll_dec_tampered.csv | `5CCEF3B204D98AE6A6FDA8F583DF76AC05B0DB5F591CDF8F9FB784202FD39B9B` |
 
-## 📊 Results
+the hashes are completely different. not "a little different", nothing in common.
 
-| File | Content | SHA-256 |
-|---|---|---|
-| original.txt | Transfer **1000** SAR… | `306D3D5E64B7B8C1054695EC6B96EC567741F8CEEA7890CE167759AFB6AC11C9` |
-| tampered.txt | Transfer **9000** SAR… | `D839F05723540F8E211F540751A8A5DD91C45F6122C6FE0ACEAA6B528B5874EA` |
+## so how would this stop the attack?
 
-➡️ **1 character changed → 63 of 64 hex digits changed.**
-This is the **avalanche effect**: a tiny input change produces a completely different hash.
+HR hashes the file before sending it, and sends the hash to finance in a **different way** (teams message, call, whatever. not in the same email as the file).
+finance hashes what they got and compares. doesn't match → don't pay, call HR.
 
-## 🌍 Real-world link: SolarWinds (2020)
-Attackers slipped malicious code into SolarWinds Orion's build process. The poisoned update was then hashed and signed as if it were genuine, so customers' integrity checks passed. Lesson: hashing proves a file **hasn't changed since it was hashed**, so you must also protect *where* and *when* the hash is created.
+the different channel part is important. if the attacker can change the file AND the hash in the same place, the check is useless.
 
-## 💼 On the job
-A finance team receives a payment file from a partner. The partner sends the SHA-256 over a **separate channel** (phone or a signed email). Before processing, the analyst runs `Get-FileHash` and compares. Mismatch → stop, escalate, don't pay.
+## things i learned
 
-## ✅ Takeaways
-- Same input → same hash, every time
-- Any change → totally different hash
-- Hashing gives **integrity**, not confidentiality (it doesn't hide the data)
-- Share the expected hash over a **different channel** than the file
+- same file = same hash, always
+- change anything (even one digit) = totally different hash. this is called the avalanche effect
+- hashing doesn't hide anything. anyone can still read the salaries. it only tells you if something changed (integrity, not confidentiality)
+- SolarWinds 2020 is a good example of where this goes wrong. the bad code was added *before* the update got hashed and signed, so all the checks passed. so the hash is only as good as the moment you made it
