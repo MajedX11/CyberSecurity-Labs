@@ -7,10 +7,7 @@
 
 | # | Lab | Concept | Real-world link | Status |
 |---|---|---|---|---|
-| 01 | [Hashing & Integrity](./01-hashing-integrity) | Integrity (CIA) | SolarWinds 2020 | ✅ Done |
-| 02 | Digital Signatures | Non-repudiation | DKIM email verification | 🔜 Next |
-| 03 | Honeyfiles & Canary Tokens | Deception & Disruption | The Cuckoo's Egg 1986 | 🔜 Planned |
-| 04 | Audit Logging | Accounting (AAA) | Target 2013 | 🔜 Planned |
+| 01 | [Hashing & Integrity](./01-hashing-integrity) | Integrity (CIA) | Payroll diversion | ✅ Done |
 
 ## 🧭 How each lab is structured
 1. 🎯 **Goal:** what we're proving
