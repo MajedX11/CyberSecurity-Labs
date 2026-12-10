@@ -1,4 +1,4 @@
-<h1 align="center">🛡️ Security+ Labs</h1>
+<h1 align="center">🛡️ Cybersecurity Labs</h1>
 <p align="center">Small, hands-on cybersecurity labs. Each one ties a concept to a <b>real-world incident</b> and a <b>workplace scenario</b>.</p>
 
 ---
