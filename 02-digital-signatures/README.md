@@ -27,8 +27,8 @@ think of the private key like his personal stamp in his pocket, and the public k
 ## what i did
 
 1. wrote the approval in notepad → `approval.txt`
-2. made Khalid's keys and signed the file → `approval.sig` + `khalid_public.cer` (see `sign.ps1`)
-3. checked the signature with the public key (`verify.ps1`)
+2. made Khalid's keys and signed the file → `approval.sig` + `khalid_public.cer` (`.\lab.ps1 sign`)
+3. checked the signature with the public key (`.\lab.ps1 verify`)
 4. changed 50,000 to 500,000 → `approval_tampered.txt`, kept the same signature, checked again
 
 ![proof](signature-proof.png)
