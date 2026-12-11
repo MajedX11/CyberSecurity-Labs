@@ -57,8 +57,6 @@ all 3 attempts are there, with the time and the account they went after. you can
 
 ![event viewer](Event%20Viewer.png)
 
-`aaa.ps1` does the whole thing in one go if you want to try it (run as admin).
-
 ## reading the log
 
 | thing | meaning |
