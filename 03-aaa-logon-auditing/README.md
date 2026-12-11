@@ -55,6 +55,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 3
 all 3 attempts are there, with the time and the account they went after. you can see the same thing in the GUI too:
 `eventvwr.msc` → Windows Logs → Security → Filter → `4625`
 
+![event viewer](event-viewer.png)
+
 `aaa.ps1` does the whole thing in one go if you want to try it (run as admin).
 
 ## reading the log
