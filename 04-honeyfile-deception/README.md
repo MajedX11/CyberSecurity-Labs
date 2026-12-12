@@ -37,7 +37,7 @@ i didn't get this at first: watching a file needs **two** things, and one withou
 
 `secpol.msc` → Advanced Audit Policy Configuration → System Audit Policies → Object Access → **Audit File System** → Success
 
-![audit policy](audit-policy.png)
+![audit policy](download.png)
 
 same thing in cmd:
 ```
