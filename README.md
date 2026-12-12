@@ -10,6 +10,7 @@
 | 01 | [Hashing & Integrity](./01-hashing-integrity) | Integrity (CIA) | Payroll diversion | ✅ Done |
 | 02 | [Digital Signatures](./02-digital-signatures) | Non-repudiation | Forged payment approval | ✅ Done |
 | 03 | [AAA & Logon Auditing](./03-aaa-logon-auditing) | Authentication & Accounting | Brute force / "wasn't me" | ✅ Done |
+| 04 | [Honeyfile](./04-honeyfile-deception) | Deception & Disruption | Insider snooping on payroll | ✅ Done |
 
 ## 🧭 How each lab is structured
 1. 🎯 **Goal:** what we're proving
